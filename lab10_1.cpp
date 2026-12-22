@@ -2,10 +2,14 @@
 #include<iomanip> //For using setw(), setprecision(), ...
 using namespace std;
 
-int main(){	
+int main(){
+    double fstloan,perc,paypyear;
 	cout << "Enter initial loan: ";
+	cin >> fstloan;
 	cout << "Enter interest rate per year (%): ";
+	cin >> perc;
 	cout << "Enter amount you can pay per year: ";
+	cin >> paypyear;
 
 	//use 'setw' to set width of table and 'left' to set left-alignment
 	//you can change input argument of 'setw()' to see the effect
@@ -20,14 +24,38 @@ int main(){
 	
 	//use 'fixed' and 'setprecision' to fix the number of decimal digits for displaying
 	//you can change input argument of 'setprecision()' to see the effect
-	cout << fixed << setprecision(2); 
-	cout << setw(13) << left << 1; 
-	cout << setw(13) << left << 1000.0;
-	cout << setw(13) << left << 50.0;
-	cout << setw(13) << left << 1050.0;
-	cout << setw(13) << left << 100.0;
-	cout << setw(13) << left << 950.0;
-	cout << "\n";	
-	
+	double currentbalance,previousbalance,interest,total;
+	currentbalance = fstloan;
+	previousbalance = fstloan;
+	int i = 1;
+	do{
+	    previousbalance = currentbalance;
+	    interest = previousbalance*(perc/100);
+	    total = interest+previousbalance;
+	    currentbalance = total-paypyear;
+	    if(total-paypyear>0){
+        	cout << fixed << setprecision(2); 
+        	cout << setw(13) << left << i; 
+        	cout << setw(13) << left << previousbalance;
+        	cout << setw(13) << left << interest;
+        	cout << setw(13) << left << total;
+        	cout << setw(13) << left << paypyear;
+        	cout << setw(13) << left << currentbalance;
+        	cout << "\n";
+	    }else if(total-paypyear<0){
+	        currentbalance -= previousbalance;
+	        paypyear = previousbalance;
+	        cout << fixed << setprecision(2); 
+        	cout << setw(13) << left << i; 
+        	cout << setw(13) << left << previousbalance;
+        	cout << setw(13) << left << interest;
+        	cout << setw(13) << left << total;
+        	cout << setw(13) << left << total;
+        	cout << setw(13) << left << 0.00;
+        	cout << "\n";
+        	break;
+	    }
+    	i++;
+	}while(1);
 	return 0;
 }
