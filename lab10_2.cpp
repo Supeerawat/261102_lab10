@@ -1,7 +1,21 @@
 #include<iostream>
 using namespace std;
 
-//Write the function printO() here
+int printO(int y,int x){
+    if(y<=0 || x<=0){
+        cout << "Invalid input";
+        return 0;
+    }else{
+        for(int i=1;i<=y;i++){
+            for(int j=1;j<=x;j++){
+                cout << "O";
+            }
+            cout << '\n';
+        }
+        return 0;
+    }
+    return 0;
+}
 
 int main(){
 	
